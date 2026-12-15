@@ -1,105 +1,93 @@
 # PPA-BIB Internship Recruitment & Management System
 
 **Perusahaan:** PT Putra Perkasa Abadi — Site Borneo Indobara (BIB), Kalimantan Selatan  
-**Deskripsi:** Sistem digital untuk pendaftaran calon peserta magang, pengelolaan seleksi oleh tim Human Capital (HC), pemantauan & pratinjau dokumen persyaratan, pengaturan MCU & Follow Up kondisional, pengelolaan dokumen SPDK resmi, penerimaan peserta magang aktif, hingga arsip alumni.
+**Repository:** https://github.com/zainulerfan/ppa-bib (`main`)  
+**Pembaruan Terakhir:** 2026-12-15  
+**Status Pengembangan:** `IMPLEMENTED` (Operasional Lokal & Siap Persiapan Deployment)
 
 ---
 
-## Fitur Website Publik
-- **Landing Page Resmi (`/`):** Informasi program magang, profil perusahaan, Nilai Inti (Core Values), alur seleksi Tahap A–F, persyaratan, cerita peserta, dan peta lokasi Site BIB.
-- **Registrasi Calon Peserta (`/register`):** Pendaftaran akun peserta berbasis email aktif, validasi otomatis formulir, dan pembuatan akun terenkripsi.
-- **Login Peserta (`/login`):** Autentikasi khusus peserta (`APPLICANT`) berbasis email & kata sandi.
-- **Dashboard Peserta (`/peserta/dashboard`):**
-  - Pemantauan progres tahapan seleksi (Tahap A–F), status penerimaan, dan status selesai magang.
-  - Unggah, pratinjau PDF (Center Modal), unduh, dan ganti berkas dokumen persyaratan (KTP, CV, KK, SPDK, Surat Pengantar Kampus) lengkap dengan riwayat penggantian.
-  - Unduh dokumen resmi **SPDK** dari Admin HC.
-  - Unggah dokumen hasil **Follow Up MCU** secara kondisional jika diminta oleh Admin HC.
-- **Cek Status (`/cek-status`):** Terintegrasi dengan sesi login peserta (mengarahkan ke `/peserta/dashboard` jika sudah login atau `/login` jika belum).
+## Deskripsi Sistem
+**PPA-BIB Internship Recruitment & Management System** adalah sistem digital untuk pendaftaran calon peserta magang, pengelolaan pipeline seleksi 6 tahap oleh tim Human Capital (HC), pemantauan & pratinjau dokumen persyaratan, pengaturan Medical Check Up (MCU) & Follow Up kondisional, pengelolaan dokumen resmi SPDK, penerimaan peserta magang aktif, hingga arsip alumni permanen.
 
-## Fitur Portal HC (`/hc-login` & `/board`)
-- **Login Administrator HC (`/hc-login`):** Autentikasi terpisah khusus `HR_ADMIN`.
-- **Pipeline Seleksi Tahap A sampai F:** Screening, Briefing K3, Medical Check Up (MCU), Registrasi & SPDK, Mine Permit, dan Kedatangan Onsite BIB.
-- **Center Modal Modular:** Pengelolaan biodata kandidat, perpindahan tahap, dokumen persyaratan (preview PDF, unduh, ganti file dengan arsip, hapus dengan audit), pengaturan hasil MCU pertama & Follow Up MCU kondisional, serta riwayat audit.
-- **Manajemen Dokumen SPDK:** Unggah, perbarui, pratinjau, dan hapus dokumen SPDK resmi (maks. 10 MB, PDF).
-- **Manajemen Peserta Magang Aktif:** Kartu ringkasan, pencarian (nama/email/no. registrasi/NIK), filter departemen/site/status, pengurutan, detail penempatan, dan penyelesaian masa magang.
-- **Arsip Alumni (Peserta Magang Selesai):** Kartu ringkasan, pencarian, filter tahun/departemen/site/hasil, pengurutan, detail arsip permanen, dan **Export CSV Alumni (UTF-8)**.
-- **Global Toast Notification:** Umpan balik seragam (Success, Error, Warning, Info) di seluruh halaman.
+## Tujuan Pengembangan & Ruang Lingkup
+- **Tujuan:** Menggantikan proses manual pendaftaran dan seleksi magang dengan alur terstruktur, transparan, dan teraudit dari pendaftaran hingga kelulusan magang.
+- **Ruang Lingkup:** Website Publik, Dashboard Calon Peserta Magang (`APPLICANT`), dan Portal Administrator HC (`HR_ADMIN`).
 
----
+## Fitur Utama
+- **Website Publik:** Landing page korporat resmi `ppa.co.id`, registrasi berbasis email, login peserta, dan pengalihan cek status.
+- **Dashboard Peserta:** Pemantauan progres Tahap A–F, unggah/pratinjau PDF/unduh/ganti berkas (KTP, CV, KK, SPDK, Surat Pengantar), unduh SPDK resmi, dan unggah Follow Up MCU kondisional.
+- **Portal HC:** Pipeline seleksi Tahap A–F, Center Modal Modular, manajemen dokumen peserta & SPDK, pengaturan MCU & Follow Up, penerimaan ke Peserta Magang Aktif, penyelesaian ke Arsip Alumni, Export CSV (UTF-8), serta Global Toast Notification.
 
 ## Teknologi yang Digunakan
-- **Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Lucide React.
-- **Backend API Utama (Lokal):** Node.js standalone HTTP server (`scripts/dev_backend.cjs`) dengan penyimpanan persisten atomik & penyimpanan dokumen privat.
-- **Backend Produksi / Referensi:** Python FastAPI (`src/internship/`) dengan SQLAlchemy & Alembic (`migrations/`).
-- **Modul Internal Laravel:** PHP Laravel (`app/`, `routes/`, `resources/`, `database/`) dengan SQLite (`database/database.sqlite`).
+| Lapisan | Teknologi Aktual | Status |
+|---|---|---|
+| Frontend Utama | React 18, Vite 5, Tailwind CSS, React Router, Axios, Lucide React | `VERIFIED` |
+| Backend API Utama (Lokal) | Node.js standalone HTTP server (`scripts/dev_backend.cjs`) | `VERIFIED` |
+| Backend Referensi Produksi | Python FastAPI (`src/internship/`), SQLAlchemy, Alembic | `IMPLEMENTED` |
+| Modul Internal | PHP Laravel (`app/`, `routes/`, `database/database.sqlite`) | `LEGACY` / Internal |
 
----
+## Arsitektur Singkat
+Frontend React + Vite (`http://localhost:3000`) berkomunikasi dengan Backend API Node.js (`http://localhost:8000`) menggunakan Bearer Token terpisah (`ppa_token` untuk `HR_ADMIN`, `ppa_applicant_token` untuk `APPLICANT`). Data operasional dan dokumen PDF disimpan secara permanen di `storage/app/private/`.
 
-## Struktur Project
+## Struktur Folder
 ```text
 ppa-bib/
-├── frontend/          # Aplikasi utama React + Vite (Website Publik, Dashboard Peserta, Portal HC)
+├── frontend/          # Aplikasi utama React + Vite
 ├── scripts/           # Backend API lokal Node.js (dev_backend.cjs)
-├── src/internship/    # Backend FastAPI (models, schemas, service, router)
+├── src/internship/    # Backend FastAPI referensi produksi
 ├── app/, routes/,     # Modul internal Laravel
 │   resources/, config/
-├── database/          # Migrasi database & skema
+├── database/          # Migrasi SQLite & skema
 ├── storage/           # Penyimpanan privat lokal (dikecualikan dari Git)
-└── docs/changelog/    # Catatan pembaruan & riwayat rilis project
+└── docs/              # Dokumentasi teknis & operasional lengkap
 ```
 
----
+## Persyaratan Instalasi & Menjalankan Lokal
+- **Prasyarat:** Node.js v18+ (terverifikasi v24.15.0), npm, Git. *(Opsional untuk modul Laravel: PHP 8.3 & Composer)*.
+- **Konfigurasi Environment:** Salin `.env.example` menjadi `.env` dan sesuaikan variabel lingkungan.
+- **Menjalankan Backend API (Port `8000`):**
+  ```bash
+  node scripts/dev_backend.cjs
+  ```
+- **Menjalankan Frontend Vite (Port `3000`):**
+  ```bash
+  cd frontend
+  npm install
+  npm run dev
+  ```
+- **Alamat Akses Lokal:**
+  - Website Publik & Login Peserta: `http://localhost:3000` (`/login`, `/register`, `/peserta/dashboard`)
+  - Portal HC: `http://localhost:3000/hc-login` → `/board`
+  - Backend API: `http://localhost:8000`
 
-## Instalasi
-1. **Clone repository:**
-   ```bash
-   git clone https://github.com/zainulerfan/ppa-bib.git
-   cd ppa-bib
-   ```
-2. **Instalasi Frontend:**
-   ```bash
-   cd frontend
-   npm install
-   ```
-3. **Konfigurasi Environment:**
-   Salin `.env.example` menjadi `.env` dan sesuaikan variabel lingkungan sesuai server Anda. Jangan pernah mengunggah `.env` ke Git.
-
----
-
-## Menjalankan Project
-Jalankan Backend API dan Frontend di dua terminal terpisah:
-
-1. **Backend API (Port `8000`):**
-   ```bash
-   node scripts/dev_backend.cjs
-   ```
-2. **Frontend Vite (Port `3000`):**
-   ```bash
-   cd frontend
-   npm run dev
-   ```
-3. **Modul Laravel Internal (Opsional, Port `8001`):**
-   ```bash
-   php artisan serve --host=127.0.0.1 --port=8001
-   ```
-   > **Catatan Konflik Port:** Jangan menjalankan `php artisan serve` pada port `8000` secara bersamaan dengan `scripts/dev_backend.cjs`, karena proxy API frontend mengarah ke port `8000`.
+## Panduan Autentikasi, Keamanan & Backup
+- **Autentikasi:** Role `HR_ADMIN` dan `APPLICANT` dipisahkan secara ketat pada endpoint, token, dan proteksi IDOR. Jangan menuliskan kredensial asli di repository.
+- **Backup:** Cadangkan secara berkala `storage/app/private/` dan `database/database.sqlite`. GitHub hanya menyimpan source code, bukan data operasional.
 
 ---
 
-## Keamanan
-- **Pemisahan Autentikasi:** Token dan role dipisahkan antara `HR_ADMIN` (`ppa_token`) dan `APPLICANT` (`ppa_applicant_token`).
-- **Pembatasan Akses Dokumen:** Seluruh endpoint pratinjau dan unduh dokumen memverifikasi token dan kepemilikan akun (mencegah IDOR).
-- **Penyimpanan Privat:** Seluruh dokumen unggahan peserta, SPDK, dan store operasional disimpan di `storage/app/private/` yang dikecualikan dari akses publik dan Git.
-- **Validasi Berkas:** Validasi ekstensi `.pdf`, MIME type `application/pdf`, magic bytes `%PDF-`, serta batas ukuran file (5 MB dokumen persyaratan, 10 MB SPDK).
+## Daftar Isi Dokumentasi (`docs/`)
 
----
-
-## Backup dan Persistensi
-- **Source Code:** Disimpan di GitHub (`https://github.com/zainulerfan/ppa-bib`).
-- **Data Operasional (Tidak masuk Git):** Disimpan di server lokal pada `storage/app/private/` (`applicants_store.json`, `registered_applicants.json`, `internship_lifecycle_store.json`, `mcu_followup_store.json`, `spdk/`, `applicants/`) dan `database/database.sqlite`.
-- **Prosedur Backup:** Lakukan pencadangan berkala folder `storage/app/private/` dan `database/database.sqlite` ke penyimpanan terenkripsi sebelum pembaruan atau migrasi.
-
----
-
-## Changelog
-Lihat riwayat pembaruan lengkap di folder [`docs/changelog/`](docs/changelog/).
+| No | Dokumen | Deskripsi |
+|---|---|---|
+| 00 | [00-PROJECT-OVERVIEW.md](docs/00-PROJECT-OVERVIEW.md) | Latar belakang, tujuan, ruang lingkup, dan status implementasi |
+| 01 | [01-SYSTEM-ARCHITECTURE.md](docs/01-SYSTEM-ARCHITECTURE.md) | Arsitektur sistem, alur request, dan diagram Mermaid |
+| 02 | [02-FEATURES-AND-MODULES.md](docs/02-FEATURES-AND-MODULES.md) | Daftar fitur Website Publik, Dashboard Peserta, dan Portal HC |
+| 03 | [03-FRONTEND-DOCUMENTATION.md](docs/03-FRONTEND-DOCUMENTATION.md) | Struktur React/Vite, routing, state, dan tabel komponen |
+| 04 | [04-BACKEND-API-DOCUMENTATION.md](docs/04-BACKEND-API-DOCUMENTATION.md) | Referensi lengkap seluruh endpoint API aktual |
+| 05 | [05-DATABASE-AND-STORAGE.md](docs/05-DATABASE-AND-STORAGE.md) | Struktur SQLite, atomic JSON store, dan penyimpanan PDF privat |
+| 06 | [06-AUTHENTICATION-AND-AUTHORIZATION.md](docs/06-AUTHENTICATION-AND-AUTHORIZATION.md) | Role `HR_ADMIN` vs `APPLICANT`, token, dan proteksi IDOR |
+| 07 | [07-BUSINESS-PROCESS-AND-WORKFLOW.md](docs/07-BUSINESS-PROCESS-AND-WORKFLOW.md) | Alur Tahap A–F, Follow Up MCU kondisional, dan siklus alumni |
+| 08 | [08-DOCUMENT-MANAGEMENT.md](docs/08-DOCUMENT-MANAGEMENT.md) | Pengelolaan KTP, CV, KK, SPDK, Surat Pengantar & Follow Up MCU |
+| 09 | [09-UI-UX-DESIGN-SYSTEM.md](docs/09-UI-UX-DESIGN-SYSTEM.md) | Identitas warna PPA, tipografi, tabel, modal modular, dan Toast |
+| 10 | [10-INSTALLATION-AND-DEVELOPMENT.md](docs/10-INSTALLATION-AND-DEVELOPMENT.md) | Panduan instalasi lokal, port, dan operasional server |
+| 11 | [11-DEPLOYMENT-GUIDE.md](docs/11-DEPLOYMENT-GUIDE.md) | Panduan persiapan deployment produksi & reverse proxy |
+| 12 | [12-BACKUP-AND-RESTORE.md](docs/12-BACKUP-AND-RESTORE.md) | Prosedur backup, verifikasi, dan pemulihan data |
+| 13 | [13-SECURITY-AND-DATA-PROTECTION.md](docs/13-SECURITY-AND-DATA-PROTECTION.md) | Checklist keamanan dan perlindungan data pribadi |
+| 14 | [14-TESTING-AND-QUALITY-ASSURANCE.md](docs/14-TESTING-AND-QUALITY-ASSURANCE.md) | Hasil pengujian aktual & daftar pengujian lanjutan |
+| 15 | [15-TROUBLESHOOTING.md](docs/15-TROUBLESHOOTING.md) | Solusi permasalahan umum frontend, backend, port, dan Git |
+| 16 | [16-MAINTENANCE-AND-DEVELOPMENT-GUIDE.md](docs/16-MAINTENANCE-AND-DEVELOPMENT-GUIDE.md) | Panduan menambah fitur, komponen, endpoint, dan migrasi |
+| 17 | [17-GIT-AND-GITHUB-WORKFLOW.md](docs/17-GIT-AND-GITHUB-WORKFLOW.md) | Standar Conventional Commits, branch, dan proteksi secret |
+| — | [docs/changelog/README.md](docs/changelog/README.md) | Indeks riwayat pembaruan project |
+| — | [docs/DOCUMENTATION-STATUS.md](docs/DOCUMENTATION-STATUS.md) | Audit kelengkapan & status dokumentasi |

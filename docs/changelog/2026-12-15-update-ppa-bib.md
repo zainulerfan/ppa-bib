@@ -34,3 +34,4 @@ Seluruh alur rekrutmen magang dari pendaftaran publik hingga arsip alumni kini b
 
 **Catatan:**
 - Data operasional (`storage/app/private/` dan `database/database.sqlite`) sengaja tidak diunggah ke GitHub demi keamanan data pribadi peserta.
+
