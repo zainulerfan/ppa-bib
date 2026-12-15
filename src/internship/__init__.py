@@ -1,0 +1,2 @@
+"""Internship Domain Module."""
+
