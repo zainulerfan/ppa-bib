@@ -50,6 +50,10 @@ coverage/
 *.sqlite-*
 *.sqlite3
 *.db
+# Local documentation (kept locally, excluded from GitHub)
+docs/
+
+# Local archives and backups
 *.zip
 *.bak
 *.backup
