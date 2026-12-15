@@ -25,3 +25,4 @@
 - **Download:** Melalui endpoint `/download` terautentikasi dengan nama file asli.
 - **Penggantian File:** Meminta konfirmasi pengguna, mengarsipkan file lama ke `storage/app/private/applicants/{id}/archive/`, mencatat metadata ke `replacement_history`, dan menampilkan riwayat melalui `ModularAccordion`. Jika upload gagal, file lama tetap aktif.
 - **Penghapusan (Admin HC saja):** Memerlukan konfirmasi (`ConfirmActionModal`), memindahkan file ke `archive/`, dan mencatat log ke `stage_histories`.
+

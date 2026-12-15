@@ -43,3 +43,4 @@
 | `ToastNotification` / `ToastStack` | `frontend/src/components/modular/ToastNotification.jsx` | Notifikasi Toast top-center 4 varian | Semua pengguna |
 | `ModularCard`, `FormSection`, `ModularAccordion`, `ModularFormFooter`, `ConfirmActionModal` | `frontend/src/components/modular/` | Primitif UI modular | Admin HC & Peserta |
 | `KanbanBoard`, `KanbanColumn`, `KanbanCard` | `frontend/src/components/` | Komponen Kanban versi awal | `LEGACY` |
+

@@ -23,3 +23,4 @@
 ## 3. Proteksi Route & Pencegahan IDOR
 - **Frontend:** `ProtectedRoute.jsx` melindungi `/board`; `ApplicantDashboardPage.jsx` memeriksa `ppa_applicant_token` dan mengarahkan ke `/login` jika tidak valid.
 - **Backend (Anti-IDOR):** Seluruh endpoint `/api/applicant-auth/*` mengambil ID pemilik langsung dari `payload.sub` di dalam token — bukan dari parameter frontend. Upaya mengakses `docId` milik akun lain ditolak dengan `HTTP 403 Forbidden`.
+

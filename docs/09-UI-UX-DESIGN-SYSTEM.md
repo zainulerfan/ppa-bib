@@ -26,3 +26,4 @@
 - **Center Modal Modular:** Seluruh detail/edit Portal HC menggunakan `ModularModal.jsx` (muncul di tengah layar, bukan drawer kanan), dilengkapi `ModularCard`, `FormSection`, `ModularAccordion`, `ModularFormFooter`, dan `DocumentPreviewModal`.
 - **Global Toast Notification:** Posisi `fixed top-[96px] left-1/2 -translate-x-1/2 z-[120]`, lebar maksimal `440px`, mendukung 4 warna standar: Success (`#DCFCE7`/`#166534`), Error (`#FEE2E2`/`#991B1B`), Warning (`#FEF3C7`/`#92400E`), Info (`#DBEAFE`/`#1E40AF`).
 - **Loading Animation:** `PPALoader.jsx` menggunakan GIF animasi resmi PPA (`frontend/src/assets/ppa-logo-animation.gif`) dengan fallback `/ppa-logo.png` dan dukungan `prefers-reduced-motion`.
+

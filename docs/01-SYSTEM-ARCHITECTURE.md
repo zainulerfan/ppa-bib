@@ -35,3 +35,4 @@ flowchart TD
 - **React (`frontend/`) + Node.js (`scripts/dev_backend.cjs`):** Jalur aktif utama (`VERIFIED`).
 - **FastAPI (`src/internship/`):** Implementasi backend Python referensi produksi (`IMPLEMENTED`).
 - **Laravel (`app/`, `routes/`, `database/database.sqlite`):** Modul internal terpisah (`LEGACY` / Opsional pada port `8001` agar tidak bentrok dengan port `8000`).
+

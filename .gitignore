@@ -38,19 +38,34 @@ database/database.sqlite-journal
 .phpactor.json
 auth.json
 
-# Hardened PPA-BIB exclusions (build artifacts, secrets, private data, logs, python)
+# Hardened PPA-BIB exclusions (build artifacts, secrets, private data, logs, archives, IDE, python)
 .env.*
 !.env.example
 frontend/dist/
 frontend/node_modules/
+dist/
+build/
+coverage/
 *.sqlite
+*.sqlite-*
 *.sqlite3
 *.db
+*.zip
+*.bak
+*.backup
+*.old
+*.log
+*.tmp
+*.temp
 storage/logs/*.log
+backup/
+backups/
 *.pem
 *.key
 __pycache__/
 *.pyc
 .venv/
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db

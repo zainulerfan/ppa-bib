@@ -43,3 +43,4 @@ flowchart LR
 ## 4. Penerimaan, Magang Aktif & Arsip Alumni
 - Klik **`Tahap Akhir`** pada Tahap F membuka `AcceptInternModal` (penempatan, departemen, site, mentor, periode). Setelah dikonfirmasi, kandidat pindah ke **Peserta Magang Aktif** tanpa menghapus riwayat seleksi.
 - Klik **`Selesaikan Magang`** membuka `CompleteInternModal`. Setelah dikonfirmasi, peserta pindah ke **Peserta Magang Selesai (Arsip Alumni)** secara permanen (tanpa tombol hapus permanen).
+

@@ -89,5 +89,6 @@ ppa-bib/
 | 15 | [15-TROUBLESHOOTING.md](docs/15-TROUBLESHOOTING.md) | Solusi permasalahan umum frontend, backend, port, dan Git |
 | 16 | [16-MAINTENANCE-AND-DEVELOPMENT-GUIDE.md](docs/16-MAINTENANCE-AND-DEVELOPMENT-GUIDE.md) | Panduan menambah fitur, komponen, endpoint, dan migrasi |
 | 17 | [17-GIT-AND-GITHUB-WORKFLOW.md](docs/17-GIT-AND-GITHUB-WORKFLOW.md) | Standar Conventional Commits, branch, dan proteksi secret |
+| — | [docs/diagrams/00-DIAGRAM-INDEX.md](docs/diagrams/00-DIAGRAM-INDEX.md) | Indeks 8 diagram teknis Mermaid (ERD, Arsitektur, DFD, Use Case, Activity, Sequence, Deployment, Flowchart) |
 | — | [docs/changelog/README.md](docs/changelog/README.md) | Indeks riwayat pembaruan project |
 | — | [docs/DOCUMENTATION-STATUS.md](docs/DOCUMENTATION-STATUS.md) | Audit kelengkapan & status dokumentasi |

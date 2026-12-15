@@ -20,3 +20,4 @@
 | Private Storage | File tidak memiliki URL publik; akses wajib melalui endpoint `/view` & `/download` terautentikasi | `VERIFIED` |
 | Git Secret Protection | `.gitignore` mengecualikan `.env.*`, `storage/app/private/*`, `*.sqlite`, `*.key` | `VERIFIED` |
 | HTTPS / TLS Produksi | Diatur pada lapisan Nginx/reverse proxy saat deployment | `PLANNED` |
+

@@ -14,3 +14,4 @@
 | Preview PDF gagal / `401` / `403` | Token sesi habis atau mencoba membuka dokumen milik akun lain | Login ulang; pastikan akun adalah pemilik dokumen |
 | `npm run build` gagal | Error syntax JSX/CSS atau `node_modules` belum terinstal | Jalankan `cd frontend && npm install && npm run build` |
 | `git push` ditolak (non-fast-forward) | Branch remote lebih baru dari lokal | Jalankan `git pull --rebase origin main`, selesaikan konflik, lalu `git push origin main` (jangan `--force`) |
+

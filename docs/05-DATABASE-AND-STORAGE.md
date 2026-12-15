@@ -31,3 +31,4 @@ Seluruh data operasional backend lokal disimpan secara permanen di direktori pri
 3. **Data Dokumen:** File PDF privat + metadata (nama asli, ukuran, tanggal unggah, `replacement_history`).
 4. **Data Riwayat:** `stage_histories`, `internship_history`, `mcu_followup.history`.
 5. **Data Konfigurasi:** `.env` (lokal, tidak masuk Git), `frontend/vite.config.js`.
+

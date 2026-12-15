@@ -32,3 +32,4 @@ git push origin main
 ```
 
 > **Larangan Mutlak:** Jangan menjalankan `git push --force`, `git reset --hard`, atau `git clean -fd` pada branch `main`, dan jangan pernah mengunggah kredensial atau data pribadi peserta.
+

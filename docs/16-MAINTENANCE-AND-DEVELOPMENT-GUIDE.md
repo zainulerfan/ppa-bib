@@ -19,3 +19,4 @@
 1. Jangan pernah menjalankan `migrate:fresh` atau `db:wipe` pada database operasional.
 2. Selalu jalankan `node --check scripts/dev_backend.cjs` dan `cd frontend && npm run build` sebelum commit.
 3. Perbarui dokumen relevan di `docs/` dan tambahkan entri baru di `docs/changelog/` setiap kali ada perubahan signifikan.
+

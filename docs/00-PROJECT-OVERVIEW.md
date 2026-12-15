@@ -41,3 +41,4 @@ PT Putra Perkasa Abadi (PPA) Site Borneo Indobara (BIB) menerima pendaftaran pem
 | Global Toast Notification & Validasi Formulir | `VERIFIED` |
 | Notifikasi Email / WhatsApp Otomatis | `PLANNED` |
 | Deployment Server Produksi & HTTPS | `PLANNED` |
+

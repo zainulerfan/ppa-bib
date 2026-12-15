@@ -39,3 +39,4 @@ Jalankan pada dua terminal terpisah:
 - Cek health backend: `curl http://localhost:8000/` (harus mengembalikan HTTP `200`).
 - Cek frontend: buka `http://localhost:3000/` di browser.
 - Menghentikan server: tekan `Ctrl + C` pada masing-masing terminal.
+

@@ -26,3 +26,4 @@
 - **Peserta Magang Aktif** (`VERIFIED`): Kartu ringkasan (Total, Menunggu Mulai, Sedang Aktif, Mendekati Selesai, Per Departemen), pencarian, filter departemen/site/status, pengurutan, `Detail`, dan `Selesaikan Magang`.
 - **Peserta Magang Selesai / Arsip Alumni** (`VERIFIED`): Kartu ringkasan (Total, Tahun, Departemen, Site), pencarian, filter tahun/departemen/site/hasil, pengurutan, `Detail Arsip`, dan `Export CSV Alumni (UTF-8)`.
 - **Global Toast Notification (`ToastContext.jsx`)** (`VERIFIED`): Umpan balik Success, Error, Warning, dan Info di seluruh halaman.
+
